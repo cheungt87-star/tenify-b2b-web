@@ -12,7 +12,12 @@ import { PRIVACY_URL, SAMPLE_REPORT_PDF } from "@/lib/site-config";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MARKETING_COPY_VERSION = "stay-in-the-loop-v1";
-const SOURCE = "sample_report_modal";
+
+export type SampleReportSource =
+  | "sample_report_modal"
+  | "sample_report_inline"
+  | "sample_report_page"
+  | "download_cta";
 
 type Role = "tenant" | "landlord" | "other" | "";
 
@@ -23,7 +28,7 @@ export type SampleReportLeadPayload = {
   role_other: string;
   marketing_opt_in: boolean;
   marketing_copy_version: typeof MARKETING_COPY_VERSION;
-  source: typeof SOURCE;
+  source: SampleReportSource;
   submitted_at: string;
 };
 
@@ -36,6 +41,8 @@ type SampleReportFormProps = {
   /** Dialog aria-labelledby target when variant is modal. */
   titleId?: string;
   onComplete?: () => void;
+  /** Lead attribution; defaults by variant. */
+  source?: SampleReportSource;
 };
 
 const fieldInputClass =
@@ -49,6 +56,7 @@ export function SampleReportForm({
   nameInputRef,
   titleId,
   onComplete,
+  source,
 }: SampleReportFormProps) {
   if (variant === "modal") {
     return (
@@ -56,14 +64,26 @@ export function SampleReportForm({
         nameInputRef={nameInputRef}
         titleId={titleId}
         onComplete={onComplete}
+        source={source ?? "sample_report_modal"}
       />
     );
   }
-  return <SampleReportInlineForm stacked={stacked} />;
+  return (
+    <SampleReportInlineForm
+      stacked={stacked}
+      source={source ?? "sample_report_inline"}
+    />
+  );
 }
 
 /** Mid-page email-only gate (unchanged behaviour for #sample-report). */
-function SampleReportInlineForm({ stacked }: { stacked: boolean }) {
+function SampleReportInlineForm({
+  stacked,
+  source,
+}: {
+  stacked: boolean;
+  source: SampleReportSource;
+}) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -85,7 +105,7 @@ function SampleReportInlineForm({ stacked }: { stacked: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: value,
-          source: "sample_report_inline",
+          source,
           submitted_at: new Date().toISOString(),
         }),
       });
@@ -156,10 +176,12 @@ function SampleReportModalForm({
   nameInputRef,
   titleId,
   onComplete,
+  source,
 }: {
   nameInputRef?: RefObject<HTMLInputElement | null>;
   titleId?: string;
   onComplete?: () => void;
+  source: SampleReportSource;
 }) {
   const baseId = useId();
   const headingId = titleId ?? `${baseId}-title`;
@@ -250,7 +272,7 @@ function SampleReportModalForm({
       role_other: role === "other" ? roleOther.trim() : "",
       marketing_opt_in: marketingOptIn,
       marketing_copy_version: MARKETING_COPY_VERSION,
-      source: SOURCE,
+      source,
       submitted_at: new Date().toISOString(),
     };
 

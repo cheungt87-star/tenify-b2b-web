@@ -128,16 +128,41 @@ export function aboutPage(): JsonLdNode {
   };
 }
 
-/** Stub for future guides/blog Article schema. Not used yet. */
-export function article(_input: {
+/** Article schema for guides. Author is the Tenify organisation. */
+export function article(input: {
   headline: string;
   path: string;
   datePublished: string;
   dateModified?: string;
   description?: string;
 }): JsonLdNode {
-  void _input;
-  throw new Error("article() schema is not implemented yet");
+  const url = absoluteUrl(input.path);
+  const node: JsonLdNode = {
+    "@type": "Article",
+    "@id": url,
+    headline: input.headline,
+    url,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    author: {
+      "@type": "Organization",
+      name: "Tenify team",
+      url: `${SITE_URL}/`,
+    },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+  };
+
+  if (input.description) {
+    node.description = input.description;
+  }
+
+  return node;
 }
 
 export function graph(...nodes: JsonLdNode[]): JsonLdNode {

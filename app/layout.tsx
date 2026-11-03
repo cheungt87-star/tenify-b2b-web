@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Inter, JetBrains_Mono, Nunito, Space_Mono } from "next/font/google";
 import { DownloadButton } from "@/components/home/download-button";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -33,8 +37,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Tenify",
-  description: "Tenify — property inspections made simple.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: "Tenify — property condition reports for UAE rentals.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_AE",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export const viewport: Viewport = {
@@ -78,6 +96,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
         </div>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

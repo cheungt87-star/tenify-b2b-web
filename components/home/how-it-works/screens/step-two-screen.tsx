@@ -195,7 +195,7 @@ export function StepTwoScreen() {
                             <span className={styles.photoThumbMini}>
                               <Image
                                 src="/how-it-works/outlet-photo.webp"
-                                alt=""
+                                alt="Photo of a wall outlet attached to a fault note"
                                 fill
                                 sizes="26px"
                               />
@@ -246,7 +246,7 @@ export function StepTwoScreen() {
         <div className={styles.cameraPhoto}>
           <Image
             src="/how-it-works/outlet-photo.webp"
-            alt=""
+            alt="Tenify camera view photographing a wall outlet during an inspection"
             fill
             sizes="300px"
             className={styles.cameraImg}
@@ -261,7 +261,12 @@ export function StepTwoScreen() {
         </div>
         <div className={styles.cameraControls}>
           <span className={styles.cameraThumb}>
-            <Image src="/how-it-works/outlet-photo.webp" alt="" fill sizes="30px" />
+            <Image
+              src="/how-it-works/outlet-photo.webp"
+              alt="Thumbnail of the outlet photo just captured"
+              fill
+              sizes="30px"
+            />
           </span>
           <span className={styles.shutterBtn}>
             <i />

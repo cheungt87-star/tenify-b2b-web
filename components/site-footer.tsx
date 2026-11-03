@@ -18,6 +18,17 @@ const SECTIONS = [
     links: [
       { href: "/#how-it-works", label: "How it works" },
       { href: "/#faq", label: "FAQ" },
+      { href: "/sample-report", label: "Sample report" },
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      { href: "/guides", label: "All guides" },
+      {
+        href: "/guides/move-in-inspection-checklist-uae",
+        label: "Move-in checklist",
+      },
     ],
   },
   {

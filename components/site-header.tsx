@@ -12,6 +12,7 @@ const DEFAULT_NAV_LINKS: readonly NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/guides", label: "Guides" },
   { href: "/for-businesses", label: "For businesses" },
   { href: "/help", label: "Help & Support" },
 ];

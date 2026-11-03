@@ -5,6 +5,7 @@ const ROLES = new Set(["tenant", "landlord", "other"]);
 const ALLOWED_SOURCES = new Set([
   "sample_report_modal",
   "sample_report_inline",
+  "sample_report_page",
   "download_cta",
 ]);
 

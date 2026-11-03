@@ -3,13 +3,16 @@ import { HelpFaq } from "@/components/help/help-faq";
 import { JsonLd } from "@/components/JsonLd";
 import { getAllFAQs } from "@/lib/faq-data";
 import { breadcrumbList, faqPage, graph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { SUPPORT_EMAIL } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Help & Support | Tenify",
+export const metadata: Metadata = pageMetadata({
+  title: "Tenify Help: Inspections, Reports, Account and Payments",
   description:
-    "Answers to common questions about Tenify, and how to contact our support team.",
-};
+    "Answers about Tenify inspections, property condition reports, your account, payments and privacy. Contact support any time.",
+  path: "/help",
+  absoluteTitle: true,
+});
 
 const shell = "mx-auto max-w-[1200px] px-5 sm:px-10";
 

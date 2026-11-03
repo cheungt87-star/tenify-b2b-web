@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DownloadButton } from "@/components/home/download-button";
 import { HomeFaq } from "@/components/home/home-faq";
 import { HeroDemo } from "@/components/home/hero-demo/hero-demo";
@@ -18,13 +19,16 @@ import {
   softwareApplication,
   webSite,
 } from "@/lib/schema";
-import { HERO_VARIANT } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
+import { APP_DESCRIPTION, HERO_VARIANT } from "@/lib/site-config";
+import { PUBLISHED_GUIDES } from "@/content/guides";
 
-export const metadata: Metadata = {
-  title: "Tenify | Professional property condition reports",
-  description:
-    "Document the exact condition of your rental at move-in. Room by room, with photos, in one report you can share. Free until the end of 2026.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Tenify | Property Condition Report App for UAE Rentals",
+  description: APP_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 const REPORT_INSIDE = [
   {
@@ -168,6 +172,12 @@ export default function Home() {
                   <SampleReportDialog className="btn-primary mt-3 w-full justify-center sm:mt-4 sm:w-auto">
                     See a sample report
                   </SampleReportDialog>
+                  <Link
+                    href="/sample-report"
+                    className="mt-2 text-center text-[14px] font-semibold text-brand-soft underline underline-offset-2 sm:text-left"
+                  >
+                    Or open the full sample report page
+                  </Link>
                   <span className="mt-1 text-center text-[14px] font-medium text-brand-soft sm:text-left">
                     Free sample. Takes a few seconds.
                   </span>
@@ -183,7 +193,45 @@ export default function Home() {
         {/* 5. Pricing · navy panel with countdown */}
         <OfferCountdown cta={<DownloadButton className="btn-primary" label="Download for iPhone" />} />
 
-        {/* 6. FAQ · white */}
+        {/* 6. Guides · white */}
+        <section id="guides" className="bg-true-white">
+          <div className={`${container} py-16 md:py-24`}>
+            <Reveal className="max-w-[720px]">
+              <p className="eyebrow">Guides</p>
+              <h2 className="mt-4 text-[clamp(34px,4.6vw,56px)] leading-[1.05] font-black tracking-[-0.025em] text-navy-900">
+                Checklists for move-in day
+              </h2>
+              <p className="mt-4 text-[clamp(17px,1.8vw,20px)] leading-[1.5] font-medium text-label-2">
+                Practical guides for UAE tenants documenting a rental before they settle in.
+              </p>
+            </Reveal>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+              {PUBLISHED_GUIDES.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="block h-full rounded-[24px] border border-neutral-200 bg-true-white px-6 py-6 transition-colors hover:border-brand/40 hover:bg-brand-soft/40"
+                  >
+                    <h3 className="text-[20px] font-bold tracking-[-0.02em] text-navy-900">
+                      {guide.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-[1.5] text-label-2">{guide.summary}</p>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/guides"
+                  className="flex h-full items-center rounded-[24px] border border-dashed border-neutral-300 px-6 py-6 text-[17px] font-bold text-brand"
+                >
+                  Browse all guides →
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* 7. FAQ · white */}
         <section id="faq" className="bg-true-white">
           <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
             <Reveal>

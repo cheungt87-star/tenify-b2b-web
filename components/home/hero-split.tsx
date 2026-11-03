@@ -31,7 +31,7 @@ export function HeroSplit() {
         <div className="hero-split-photo relative min-h-[340px] sm:min-h-[460px]">
           <Image
             src={heroPhoto}
-            alt=""
+            alt="Woman celebrating on a sofa in her new rented home"
             fill
             sizes="(min-width: 900px) 48vw, 100vw"
             quality={85}

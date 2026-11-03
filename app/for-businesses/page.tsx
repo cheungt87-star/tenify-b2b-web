@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { WaitlistForm } from "@/components/for-businesses/waitlist-form";
 import { DirhamSign } from "@/components/home/dirham-sign";
+import { pageMetadata } from "@/lib/seo";
 import keysPhoto from "@/public/landing/b2b-keys.jpg";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tenify for business: coming soon",
   description:
     "Turn property inspections into reasons clients come back. Branded, unlimited reports for your team. Join the waitlist.",
-};
+  path: "/for-businesses",
+  absoluteTitle: true,
+  noIndex: true,
+});
 
 const POINTS = [
   "1 fixed price for your team",
@@ -26,7 +30,7 @@ export default function ForBusinessesPage() {
           <div className="absolute inset-0 z-0">
             <Image
               src={keysPhoto}
-              alt=""
+              alt="Set of keys resting on a surface, ready for a property handover"
               priority
               sizes="100vw"
               className="absolute inset-x-0 -top-[90px] h-[450px] w-full object-cover object-[52%_50%] md:inset-0 md:top-0 md:h-full md:object-[50%_50%]"

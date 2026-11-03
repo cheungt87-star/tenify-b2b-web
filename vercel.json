@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.tenify.ae" }],
+      "destination": "https://tenify.ae/:path*",
+      "permanent": true
+    }
+  ]
+}
