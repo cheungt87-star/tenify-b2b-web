@@ -1,3 +1,5 @@
+import QRCode from "qrcode";
+import { APP_STORE_URL } from "@/lib/site-config";
 import { DownloadButtonClient } from "@/components/home/download-button-client";
 
 type DownloadButtonProps = {
@@ -5,11 +7,22 @@ type DownloadButtonProps = {
   label?: string;
 };
 
-export function DownloadButton({
+export async function DownloadButton({
   className = "btn-primary",
   label = "Download on the App Store",
 }: DownloadButtonProps) {
+  const qrSvg = await QRCode.toString(APP_STORE_URL, {
+    type: "svg",
+    margin: 0,
+    color: { dark: "#0f1f2e", light: "#ffffff" },
+  });
+
   return (
-    <DownloadButtonClient className={className} label={label} />
+    <DownloadButtonClient
+      href={APP_STORE_URL}
+      qrSvg={qrSvg}
+      className={className}
+      label={label}
+    />
   );
 }
