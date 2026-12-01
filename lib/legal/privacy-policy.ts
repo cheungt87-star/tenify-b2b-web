@@ -1,7 +1,7 @@
 /** Source text for the privacy-policy page. Keep in sync with the project docs. */
 export const privacyPolicy = `# Tenify Privacy Policy
 
-Last updated: 28 October 2026.
+Last updated: 1 December 2026.
 
 ## 1. Introduction
 
@@ -15,6 +15,8 @@ Tenify ("we", "us", "our") provides a mobile application and website that help t
 
 **Technical data.** Crash reports and basic details, such as app version and device type. These are not linked to your name or email.
 
+**App activity.** When you are signed in, Tenify records simple events linked to your account: when you start, finish, save, share or delete a report, and whether sign-in or sign-up succeeded or failed. Each event holds counts and settings only, such as the property type, number of bedrooms, number of rooms and file size. It never holds report content, photos, addresses, names or comments. If sign-in or sign-up fails, Tenify also records the method used and an error code, without your email or any device identifier.
+
 **Sample report requests.** Your email address, if you request the sample report on the website. Tips emails are sent only if you tick the box.
 
 **Permissions.** Camera, to take report photos. Microphone and speech recognition, only if you use optional voice dictation for inspection notes (you can always type instead). Dictation runs on the device; Tenify does not keep the audio recording. Internet, to sign in.
@@ -23,7 +25,7 @@ Tenify ("we", "us", "our") provides a mobile application and website that help t
 
 ## 3. How Tenify uses your data
 
-To run your account, build your reports, send sign-in codes and service emails, fix crashes, reply to your messages and meet legal duties. Tenify does not sell your data and does not show ads.
+To run your account, build your reports, send sign-in codes and service emails, fix crashes, fix sign-in problems, understand how the app is used so we can improve it, reply to your messages and meet legal duties. Tenify does not sell your data and does not show ads.
 
 ## 4. Where your data lives
 
@@ -43,6 +45,7 @@ If iCloud Backup is on, Apple may back up the app's data under its own terms.
 
 - **Saved reports:** kept on your phone until you delete them or uninstall the app.
 - **Account details:** until you delete your account.
+- **App activity:** until you delete your account. Records from failed sign-in or sign-up attempts are not linked to you and are kept without your identity.
 - **Sample report emails:** until you unsubscribe or ask for deletion.
 - **Payment records:** from 2027, when paid reports start, Tenify may keep basic payment records (amount, date, order reference) after deletion where the law requires it. Apple handles card details.
 
@@ -52,7 +55,7 @@ Tenify cannot delete a PDF you downloaded or sent to someone. Tenify cannot reco
 
 Go to Profile, then Delete account.
 
-Your login and personal details are deleted. Reports on your phone are not affected. Delete them in the app first if you want them gone.
+Your login and personal details are deleted. Your app activity records are deleted with them. Reports on your phone are not affected. Delete them in the app first if you want them gone.
 
 If you signed in with Apple, Tenify removes its access to your Apple sign-in.
 
