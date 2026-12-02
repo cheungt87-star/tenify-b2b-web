@@ -64,9 +64,9 @@ export function HelpFaq() {
       <div className="flex min-w-0 flex-col gap-9 lg:gap-12">
         {FAQ_DATA.map((section) => (
           <section key={section.id} id={section.id} className="scroll-mt-28">
-            <h3 className="mb-4 text-[clamp(22px,2.2vw,28px)] font-extrabold tracking-[-0.01em] text-navy-900">
+            <h2 className="mb-4 text-[clamp(22px,2.2vw,28px)] font-extrabold tracking-[-0.01em] text-navy-900">
               {section.title}
-            </h3>
+            </h2>
             <div className="flex flex-col gap-3">
               {section.faqs.map((item, index) => {
                 const itemKey = `${section.id}-${index}`;
@@ -76,7 +76,7 @@ export function HelpFaq() {
 
                 return (
                   <div key={item.question} className="overflow-hidden rounded-[24px] bg-panel-grey">
-                    <h4>
+                    <h3>
                       <button
                         type="button"
                         id={buttonId}
@@ -101,7 +101,7 @@ export function HelpFaq() {
                           <path d="m9 6 6 6-6 6" />
                         </svg>
                       </button>
-                    </h4>
+                    </h3>
                     <div
                       id={panelId}
                       role="region"

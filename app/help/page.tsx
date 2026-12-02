@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/help",
   title: "Help & Support | Tenify",
   description:
-    "Answers to common questions about Tenify, and how to contact our support team.",
+    "Answers on starting an inspection, saving and sharing reports, your account, payments and privacy in the Tenify iPhone app. Email support any time.",
 });
 
 const shell = "mx-auto max-w-[1200px] px-5 sm:px-10";

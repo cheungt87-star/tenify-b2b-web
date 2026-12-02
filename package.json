@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:schema": "node --import ./scripts/register-ts-ext.mjs --experimental-strip-types --test lib/schema.test.mjs schema-parity.test.mjs seo.test.mjs"
+    "test:schema": "node --import ./scripts/register-ts-ext.mjs --experimental-strip-types --test lib/schema.test.mjs lib/sample-report-token.test.mjs schema-parity.test.mjs seo.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
     "@tenify/tokens": "file:./packages/tokens",
+    "@vercel/analytics": "^2.0.1",
     "next": "16.3.1",
     "qrcode": "^1.5.4",
     "react": "19.2.8",

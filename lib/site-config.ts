@@ -1,5 +1,6 @@
 export const APP_STORE_URL = "https://apps.apple.com/ae/app/tenify/id6817271805";
-export const SAMPLE_REPORT_PDF = "/sample/tenify-sample-report.pdf";
+/** Gated: serves the PDF only after the sample-report form is submitted. File lives in /private/sample. */
+export const SAMPLE_REPORT_PDF = "/api/sample-report/download";
 export const SUPPORT_EMAIL = "hello@tenify.ae";
 export const CONTACT_EMAIL = SUPPORT_EMAIL;
 export const PRIVACY_URL = "/privacy";
@@ -17,13 +18,13 @@ export const LOGO_URL = `${SITE_URL}/brand/tenify-logo-schema.png`;
  * Avoid "evidenced", "proof", "protected", or legal-standing claims.
  */
 export const APP_DESCRIPTION =
-  "Document the exact condition of your rental at move-in. Room by room, with photos, in one report you can share. Free until the end of 2026.";
+  "Document the exact condition of your rental at move-in. Room by room, with photos, in one report you can share. Free until 31 January 2027.";
 
 /**
  * Free offer end date for schema Offer.validThrough.
- * Owner task: by 31 Dec 2026 remove or replace the free Offer in schema.
+ * Owner task: by 31 Jan 2027 remove or replace the free Offer in schema.
  */
-export const FREE_OFFER_VALID_THROUGH = "2026-12-31";
+export const FREE_OFFER_VALID_THROUGH = "2027-01-31";
 
 /** True only when APP_STORE_URL has a real App Store ID (not the placeholder). */
 export const hasRealAppStoreUrl =

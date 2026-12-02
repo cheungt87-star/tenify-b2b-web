@@ -4,6 +4,10 @@ import { SITE_HOST, SITE_URL } from "./lib/site-config";
 const nextConfig: NextConfig = {
   // Tokens live in packages/tokens (vendored). Do not set turbopack.root to the
   // parent folder — on Vercel that nests the app under path0 and serves platform 404s.
+  // The gated sample PDF is read from disk by its route, so make sure Vercel bundles it.
+  outputFileTracingIncludes: {
+    "/api/sample-report/download": ["./private/sample/**"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // 85 is reserved for the full-bleed hero photo; everything else stays at the 75 default.
@@ -11,6 +15,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        // Old public location of the sample PDF. It is now gated.
+        source: "/sample/tenify-sample-report.pdf",
+        destination: "/#sample-report",
+        permanent: false,
+      },
       {
         // One canonical host. Also set in Vercel domain settings; this is the fallback.
         source: "/:path*",

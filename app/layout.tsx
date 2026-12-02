@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import { Inter, JetBrains_Mono, Nunito, Space_Mono } from "next/font/google";
 import { DownloadButton } from "@/components/home/download-button";
 import { SiteFooter } from "@/components/site-footer";
@@ -80,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
         </div>
+        <Analytics />
       </body>
     </html>
   );

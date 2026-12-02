@@ -1,4 +1,5 @@
 import { getSupabaseServer } from "@/lib/supabase-server";
+import { SAMPLE_COOKIE, SAMPLE_COOKIE_MAX_AGE, createSampleToken } from "@/lib/sample-report-token";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ROLES = new Set(["tenant", "landlord", "other"]);
@@ -79,5 +80,13 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "save_failed" }, { status: 500 });
   }
 
-  return Response.json({ ok: true });
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  return Response.json(
+    { ok: true },
+    {
+      headers: {
+        "Set-Cookie": `${SAMPLE_COOKIE}=${createSampleToken()}; Path=/api/sample-report; Max-Age=${SAMPLE_COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`,
+      },
+    },
+  );
 }
