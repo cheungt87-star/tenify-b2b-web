@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // 85 is reserved for the full-bleed hero photo; everything else stays at the 75 default.
     qualities: [75, 85],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
   },
   async redirects() {
     return [
@@ -37,6 +44,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         has: [{ type: "host", value: `(?!${SITE_HOST.replace(".", "\\.")}$).*` }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/join/:path*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
       },
     ];
   },

@@ -48,7 +48,7 @@ Reports are stored on your phone only. Tenify cannot recover a deleted or lost r
 
 ## 8. Price
 
-Tenify is free until 31 January 2027. From 1 February 2027, each report costs AED 400. Reports you create during the free period stay unlocked afterwards.
+Tenify is free until the end of 2026. From 1 January 2027, each report costs AED 400. Reports you create during the free period stay unlocked afterwards.
 
 Payments go through the App Store and follow its terms. Tenify will tell you about any price change before it takes effect.
 

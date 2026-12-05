@@ -33,7 +33,7 @@ export function HeroDemoClient({ primaryCta, secondaryCta }: Props) {
           <h1 className={styles.headline}>Move in with confidence.</h1>
           <p className={styles.sub}>
             Document the exact move-in condition, clearly and professionally.
-            Room by room. Evidenced. Free until 31 January 2027.
+            Room by room. Evidenced. Free until the end of 2026.
           </p>
           <div className={styles.cta}>
             <div className={styles.ctaItem}>{primaryCta}</div>

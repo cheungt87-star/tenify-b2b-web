@@ -288,7 +288,7 @@ function SampleReportModalForm({
         </h2>
         <p className="mt-2 mb-0 text-[16px] leading-[23px] text-label-2">
           See what you get: cover, room-by-room findings, photos and ratings.
-          Make your own for free until 31 January 2027.
+          Make your own for free until the end of 2026.
         </p>
         <a
           href={SAMPLE_REPORT_PDF}

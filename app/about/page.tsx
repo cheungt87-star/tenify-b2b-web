@@ -244,7 +244,7 @@ export default function AboutPage() {
               A dated condition record, as normal here as <span className="text-action">back home.</span>
             </h2>
             <p className="mt-4 text-[clamp(18px,2vw,20px)] text-white/90">
-              A small step that spares people a big argument. Try it on your own home. Free until 31 January 2027.
+              A small step that spares people a big argument. Try it on your own home. Free until the end of 2026.
             </p>
             <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
               <DownloadButton className="btn-primary w-full sm:w-auto" label="Download for iPhone" />

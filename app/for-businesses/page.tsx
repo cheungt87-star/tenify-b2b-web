@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { WaitlistForm } from "@/components/for-businesses/waitlist-form";
+import Link from "next/link";
 import { DirhamSign } from "@/components/home/dirham-sign";
 import { pageMetadata } from "@/lib/seo";
 import keysPhoto from "@/public/landing/b2b-keys.jpg";
 
 export const metadata: Metadata = pageMetadata({
   path: "/for-businesses",
-  title: "Tenify for business: coming soon",
+  title: "Tenify for business",
   description:
-    "Turn property inspections into reasons clients come back. Branded, unlimited reports for your team. Join the waitlist.",
+    "Turn property inspections into reasons clients come back. Branded, unlimited reports for your team. Create a company account.",
 });
 
 const POINTS = [
@@ -42,7 +42,7 @@ export default function ForBusinessesPage() {
           <div className="relative z-[2]">
             <p className="inline-flex items-center gap-2.5 text-[12px] font-extrabold tracking-[0.22em] text-action uppercase md:gap-3.5 md:text-[15px]">
               <span aria-hidden="true" className="block h-0.5 w-6 rounded-full bg-action md:w-9" />
-              Coming soon
+              For agencies &amp; managers
             </p>
             <h1
               className="font-display mt-2.5 max-w-[11.5em] text-[32px] leading-[0.98] tracking-[-0.04em] text-balance text-true-white md:mt-[18px] md:text-[clamp(34px,4.6vw,68px)]"
@@ -57,7 +57,7 @@ export default function ForBusinessesPage() {
         </div>
 
         <aside
-          id="waitlist"
+          id="signup"
           className="relative z-[2] w-full rounded-[28px] bg-panel-grey p-[22px] md:max-w-[430px] md:justify-self-end md:rounded-[32px] md:bg-true-white md:p-[clamp(24px,2.6vw,40px)] md:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]"
         >
           <p className="mb-3 text-[17px] leading-[1.3] font-extrabold tracking-[-0.01em] text-navy-900 md:mb-4 md:text-[clamp(17px,1.5vw,21px)]">
@@ -76,11 +76,28 @@ export default function ForBusinessesPage() {
               per month for up to 5 users
             </Check>
           </ul>
-          <p className="mt-3.5 mb-3 text-[14px] leading-[1.45] text-neutral-600 md:mt-5 md:mb-3.5 md:text-[15px]">
-            <b className="font-extrabold text-navy-900">Coming soon.</b> Enter your company and
-            email below to be first to know when it launches.
+          <p className="mt-3.5 mb-4 text-[14px] leading-[1.45] text-neutral-600 md:mt-5 md:mb-5 md:text-[15px]">
+            Create a company account on the web, invite your team, and put your logo on every
+            report.
           </p>
-          <WaitlistForm />
+          <Link
+            href="/for-businesses/signup"
+            className="btn-navy flex min-h-12 w-full items-center justify-center text-base font-bold"
+          >
+            Create company account
+          </Link>
+          <p className="mt-3 text-center text-sm text-neutral-600">
+            Already set up?{" "}
+            <Link href="/account/login" className="font-bold text-navy-900 underline">
+              Sign in
+            </Link>
+          </p>
+          <p className="mt-4 text-center text-xs text-neutral-500">
+            Need 11+ seats?{" "}
+            <a href="mailto:hello@tenify.ae" className="font-semibold text-navy-900 underline">
+              Contact us
+            </a>
+          </p>
         </aside>
       </section>
     </main>

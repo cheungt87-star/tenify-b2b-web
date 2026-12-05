@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./offer-countdown.module.css";
 import { DirhamSign } from "@/components/home/dirham-sign";
 
-/** Free period ends 31 Jan 2027, 23:59:59 UAE time (UTC+4). */
-const DEADLINE = Date.parse("2027-01-31T23:59:59+04:00");
+/** Free period ends 31 Dec 2026, 23:59:59 UAE time (UTC+4). */
+const DEADLINE = Date.parse("2026-12-31T23:59:59+04:00");
 
 const UNITS = ["Days", "Hours", "Mins", "Secs"] as const;
 /** Highest value each reel shows while spinning. */
@@ -140,13 +140,13 @@ export function OfferCountdown({ cta }: OfferCountdownProps) {
               : "mt-3.5 text-[clamp(24px,3vw,34px)] leading-[1.15] font-extrabold tracking-[-0.01em] text-balance"
           }
         >
-          {ended ? "The free period has ended." : "Try Tenify free until 31 January 2027."}
+          {ended ? "The free period has ended." : "Try Tenify free until the end of 2026."}
         </h2>
 
         {!ended && (
           <div
             role="timer"
-            aria-label="Time left on the free offer. It ends 31 January 2027, 23:59 UAE time."
+            aria-label="Time left on the free offer. It ends 31 December 2026, 23:59 UAE time."
             className={styles.grid}
           >
             {UNITS.map((unit, i) => (

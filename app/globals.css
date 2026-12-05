@@ -521,6 +521,32 @@ button,
   }
 }
 
+@keyframes signup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* B2B signup stepper: compact controls under short laptop viewports. */
+@media (max-height: 800px) {
+  .signup-card input.h-12,
+  .signup-card button.h-12 {
+    height: 2.75rem; /* 44px */
+  }
+}
+
+@media (max-height: 760px) {
+  .signup-card input.h-12,
+  .signup-card button.h-12 {
+    height: 2.5rem; /* 40px */
+  }
+}
+
 /* Reveal on scroll: only hidden once JS has marked the page as ready. */
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal .reveal {

@@ -33,7 +33,7 @@ export const FAQ_DATA: FAQSection[] = [
       {
         question: "How much does Tenify cost?",
         answer:
-          "Free until 31 January 2027. After that, 400 dirhams per report.",
+          "Free until 31 December 2026. After that, 400 dirhams per report.",
       },
       {
         question: "Which devices does Tenify work on?",
@@ -282,7 +282,7 @@ export const FAQ_DATA: FAQSection[] = [
     title: "Payments",
     faqs: [
       {
-        question: "What changes after 31 January 2027?",
+        question: "What changes after 31 December 2026?",
         answer:
           "We plan to charge 400 dirhams to unlock a finished report. Creating an inspection stays free. We'll show the price before you pay.",
       },
@@ -316,7 +316,7 @@ export const FAQ_DATA: FAQSection[] = [
       },
       {
         question:
-          "Will I be charged for reports I created before 31 January 2027?",
+          "Will I be charged for reports I created before 31 December 2026?",
         answer: "No. Reports saved during the free period stay free.",
       },
       {
